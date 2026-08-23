@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% block title %}Pulseboard | Live Market Desk{% endblock %}
+    <main class="dashboard">
+        <section class="dashboard-head">
+            <div>
+                <p class="eyebrow">LIVE MARKET DESK <span>/</span> 01</p>
+                <h1>See the market<br /><em>in motion.</em></h1>
+            </div>
+            <div class="head-controls">
+                <label for="chart-count">NUMBER OF CHARTS</label>
+                <select id="chart-count" aria-label="Number of charts">
+                    <option value="1">01 / SINGLE</option><option value="2">02 / SPLIT</option>
+                    <option value="4" selected>04 / GRID</option><option value="6">06 / DESK</option><option value="8">08 / WALL</option>
+                </select>
+            </div>
+        </section>
+        <section class="ticker-strip"><span class="strip-label">WATCHING</span><span>BTC <b id="strip-btc">--</b></span><span>ETH <b id="strip-eth">--</b></span><span>NIFTY <b id="strip-nifty">--</b></span><span class="source-note">LIVE VIA HYPERLIQUID + YAHOO FINANCE</span></section>
+        <section class="tool-dock">
+            <div class="tool-group"><span class="tool-label">INDICATORS</span><button data-tool="sma">SMA</button><button data-tool="ema">EMA</button><button data-tool="rsi">RSI</button><button data-tool="macd">MACD</button><button data-tool="bb">BOLLINGER</button><button data-tool="vwap">VWAP</button></div>
+            <div class="tool-group"><span class="tool-label">STRATEGIES</span><button data-strategy="cross">MA CROSS</button><button data-strategy="rsi">RSI REVERSAL</button></div>
+            <div class="tool-group"><span class="tool-label">DRAW</span><button data-draw="horizontal">H-LINE</button><button data-draw="trend">TREND</button><button data-draw="clear">CLEAR</button></div>
+            <div class="tool-group utility"><button id="watchlist-button">WATCHLIST <b>0/100</b></button><button id="alert-button">ALERTS <b>0/50</b></button></div>
+        </section>
+        <section id="chart-grid" class="chart-grid" aria-live="polite"></section>
+    </main>
+    <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}
